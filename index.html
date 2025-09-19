@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<!-- Chosen Palette: Calm Neutral Blue -->
+<!-- Application Structure Plan: A tab-based SPA. Each verb (Aller, Partir, Venir, etc.) has its own tab, allowing for focused study and easy comparison. Below the tabs, an interactive diagram visually explains the core concept of directionality (e.g., movement away from, towards, or back to the speaker). This diagram links to the corresponding tabs. Finally, a multiple-choice quiz section transforms passive learning into active practice, providing immediate feedback. This structure was chosen because it breaks down complex, related information into manageable chunks (tabs), visually clarifies the most difficult abstract concept (diagram), and reinforces knowledge through active recall (quiz), creating a highly effective learning flow. -->
+<!-- Visualization & Content Choices: 
+- Verb Conjugations/Info -> Goal: Inform/Compare -> Presentation: Tabbed content sections with styled text blocks for usage, distinction, and association icons. -> Interaction: Clickable tabs to switch between verbs. -> Justification: Tabs are an intuitive UI pattern for comparing distinct but related categories of information without cluttering the screen. -> Library/Method: HTML/Tailwind CSS for structure, Vanilla JS for tab functionality.
+- Directionality Concept -> Goal: Organize/Relationships -> Presentation: A central "Você" (You) element with surrounding verbs and Unicode arrows (→, ↗, ←, ↩, ↪, 🏠) indicating movement direction. -> Interaction: Clicking on a verb in the diagram navigates the user to the corresponding tab. -> Justification: A visual diagram makes the abstract concept of directional movement concrete and easier to remember than a simple text list. -> Library/Method: HTML/Tailwind CSS (Flexbox/Grid), Vanilla JS for click events.
+- Knowledge Test -> Goal: Engage/Reinforce -> Presentation: A multiple-choice quiz with one question displayed at a time, clear options, and an instant feedback area. -> Interaction: User selects an answer and clicks a button to see if it's correct before moving to the next question. -> Justification: Active recall through quizzing is a proven and highly effective method for language learning and retention. -> Library/Method: HTML/Tailwind CSS, Vanilla JS for quiz logic.
+- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Interativo de Verbos de Movimento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .tab-btn.active {
+            background-color: #0077b6;
+            color: white;
+            border-color: #0077b6;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .diagram-item {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .diagram-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .quiz-option {
+            transition: background-color 0.2s;
+        }
+        .quiz-option:hover {
+            background-color: #e9ecef;
+        }
+        .quiz-option.selected {
+            background-color: #caf0f8;
+            border-color: #0077b6;
+        }
+        .correct-feedback { color: #155724; }
+        .incorrect-feedback { color: #721c24; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto max-w-4xl p-4 sm:p-6 md:p-8">
+
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#003049] mb-3">Verbos de Movimento em Francês</h1>
+            <p class="text-lg text-gray-600">Um guia interativo para falantes de português</p>
+        </header>
+
+        <main class="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
+
+            <section id="verb-tabs">
+                <p class="mb-6 text-gray-700">Esses verbos podem ser confusos, pois a escolha correta depende da direção do movimento em relação a quem fala. Explore as abas abaixo para entender a diferença entre eles.</p>
+                <div class="flex flex-wrap justify-center gap-2 mb-8">
+                    <button data-tab="aller" class="tab-btn active text-sm sm:text-base font-bold py-2 px-4 rounded-full border-2 border-gray-300 transition-colors duration-300">Aller</button>
+                    <button data-tab="partir" class="tab-btn text-sm sm:text-base font-bold py-2 px-4 rounded-full border-2 border-gray-300 transition-colors duration-300">Partir</button>
+                    <button data-tab="venir" class="tab-btn text-sm sm:text-base font-bold py-2 px-4 rounded-full border-2 border-gray-300 transition-colors duration-300">Venir</button>
+                    <button data-tab="revenir" class="tab-btn text-sm sm:text-base font-bold py-2 px-4 rounded-full border-2 border-gray-300 transition-colors duration-300">Revenir</button>
+                    <button data-tab="retourner" class="tab-btn text-sm sm:text-base font-bold py-2 px-4 rounded-full border-2 border-gray-300 transition-colors duration-300">Retourner</button>
+                    <button data-tab="rentrer" class="tab-btn text-sm sm:text-base font-bold py-2 px-4 rounded-full border-2 border-gray-300 transition-colors duration-300">Rentrer</button>
+                </div>
+
+                <div id="tab-content-container" class="border-t pt-6">
+                    <!-- Aller -->
+                    <div id="aller" class="tab-content active animate-fade-in">
+                        <h2 class="text-3xl font-bold text-[#0077b6]">Aller (Ir)</h2>
+                        <p class="mt-2 mb-4 text-gray-600">Indica um movimento <span class="font-semibold">em direção a um destino</span>.</p>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Uso & Associação</h3>
+                                <p><span class="text-2xl mr-2">→</span> Pense em uma seta para frente. Você está indo <span class="font-semibold">para</span> um lugar.</p>
+                                <p class="mt-4 bg-blue-50 p-3 rounded-lg"><span class="font-semibold">Exemplo:</span> Je <span class="font-bold text-[#0077b6]">vais</span> au cinéma. (Eu vou ao cinema.)</p>
+                            </div>
+                             <div>
+                                <h3 class="font-bold text-lg mb-2">Distinção (Português)</h3>
+                                <p>Muito similar a "ir". Lembre-se também do seu uso para formar o futuro próximo: <span class="font-semibold">Nous allons manger</span> (Nós vamos comer).</p>
+                             </div>
+                        </div>
+                        <h3 class="font-bold text-lg mt-6 mb-2">Conjugação (Présent)</h3>
+                        <ul class="list-disc list-inside bg-gray-50 p-4 rounded-lg">
+                            <li>Je <span class="font-semibold">vais</span></li>
+                            <li>Tu <span class="font-semibold">vas</span></li>
+                            <li>Il/Elle/On <span class="font-semibold">va</span></li>
+                            <li>Nous <span class="font-semibold">allons</span></li>
+                            <li>Vous <span class="font-semibold">allez</span></li>
+                            <li>Ils/Elles <span class="font-semibold">vont</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Partir -->
+                    <div id="partir" class="tab-content animate-fade-in">
+                        <h2 class="text-3xl font-bold text-[#0077b6]">Partir (Sair / Partir)</h2>
+                        <p class="mt-2 mb-4 text-gray-600">Significa sair ou partir de um lugar, com foco na <span class="font-semibold">origem</span> do movimento.</p>
+                         <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Uso & Associação</h3>
+                                <p><span class="text-2xl mr-2">↗</span> Pense em uma seta de partida. Você está saindo <span class="font-semibold">de</span> um lugar.</p>
+                                <p class="mt-4 bg-blue-50 p-3 rounded-lg"><span class="font-semibold">Exemplo:</span> Je <span class="font-bold text-[#0077b6]">pars</span> de la gare. (Eu estou partindo da estação.)</p>
+                            </div>
+                             <div>
+                                <h3 class="font-bold text-lg mb-2">Distinção (Português)</h3>
+                                <p>Embora "partir" exista em português, um equivalente mais comum é "sair". <span class="font-semibold">Eu vou sair de casa</span> em francês seria <span class="font-semibold">Je pars de la maison</span>.</p>
+                             </div>
+                        </div>
+                        <h3 class="font-bold text-lg mt-6 mb-2">Conjugação (Présent)</h3>
+                        <ul class="list-disc list-inside bg-gray-50 p-4 rounded-lg">
+                           <li>Je <span class="font-semibold">pars</span></li>
+                           <li>Tu <span class="font-semibold">pars</span></li>
+                           <li>Il/Elle/On <span class="font-semibold">part</span></li>
+                           <li>Nous <span class="font-semibold">partons</span></li>
+                           <li>Vous <span class="font-semibold">partez</span></li>
+                           <li>Ils/Elles <span class="font-semibold">partent</span></li>
+                        </ul>
+                    </div>
+
+                     <!-- Venir -->
+                    <div id="venir" class="tab-content animate-fade-in">
+                        <h2 class="text-3xl font-bold text-[#0077b6]">Venir (Vir)</h2>
+                        <p class="mt-2 mb-4 text-gray-600">Oposto de `aller`. Indica movimento <span class="font-semibold">em direção a quem fala</span>.</p>
+                         <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Uso & Associação</h3>
+                                <p><span class="text-2xl mr-2">←</span> Pense em uma seta na sua direção. Alguém está vindo <span class="font-semibold">até você</span>.</p>
+                                <p class="mt-4 bg-blue-50 p-3 rounded-lg"><span class="font-semibold">Exemplo:</span> Est-ce que tu <span class="font-bold text-[#0077b6]">viens</span> à la fête? (Você vem para a festa?)</p>
+                            </div>
+                             <div>
+                                <h3 class="font-bold text-lg mb-2">Distinção (Português)</h3>
+                                <p>Muito similar a "vir". A principal diferença é seu uso no passado recente: <span class="font-semibold">Je viens de manger</span> (Eu acabei de comer).</p>
+                             </div>
+                        </div>
+                        <h3 class="font-bold text-lg mt-6 mb-2">Conjugação (Présent)</h3>
+                        <ul class="list-disc list-inside bg-gray-50 p-4 rounded-lg">
+                           <li>Je <span class="font-semibold">viens</span></li>
+                           <li>Tu <span class="font-semibold">viens</span></li>
+                           <li>Il/Elle/On <span class="font-semibold">vient</span></li>
+                           <li>Nous <span class="font-semibold">venons</span></li>
+                           <li>Vous <span class="font-semibold">venez</span></li>
+                           <li>Ils/Elles <span class="font-semibold">viennent</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Revenir -->
+                    <div id="revenir" class="tab-content animate-fade-in">
+                        <h2 class="text-3xl font-bold text-[#0077b6]">Revenir (Voltar / Vir de volta)</h2>
+                        <p class="mt-2 mb-4 text-gray-600">Significa voltar <span class="font-semibold">para o local onde o falante está</span>.</p>
+                         <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Uso & Associação</h3>
+                                <p><span class="text-2xl mr-2">↩</span> Pense em uma seta retornando <span class="font-semibold">até mim/nós</span>.</p>
+                                <p class="mt-4 bg-blue-50 p-3 rounded-lg"><span class="font-semibold">Exemplo:</span> Il <span class="font-bold text-[#0077b6]">revient</span> à la maison. (Ele está voltando para casa [para onde eu estou].)</p>
+                            </div>
+                             <div>
+                                <h3 class="font-bold text-lg mb-2">Distinção (Português)</h3>
+                                <p>Em português, usamos "voltar". O francês usa `revenir` para enfatizar o retorno <span class="font-semibold">ao ponto de vista do falante</span>.</p>
+                             </div>
+                        </div>
+                        <h3 class="font-bold text-lg mt-6 mb-2">Conjugação (Présent)</h3>
+                        <ul class="list-disc list-inside bg-gray-50 p-4 rounded-lg">
+                           <li>Je <span class="font-semibold">reviens</span></li>
+                           <li>Tu <span class="font-semibold">reviens</span></li>
+                           <li>Il/Elle/On <span class="font-semibold">revient</span></li>
+                           <li>Nous <span class="font-semibold">revenons</span></li>
+                           <li>Vous <span class="font-semibold">revenez</span></li>
+                           <li>Ils/Elles <span class="font-semibold">reviennent</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Retourner -->
+                    <div id="retourner" class="tab-content animate-fade-in">
+                        <h2 class="text-3xl font-bold text-[#0077b6]">Retourner (Retornar / Ir de volta)</h2>
+                        <p class="mt-2 mb-4 text-gray-600">Significa voltar <span class="font-semibold">para um lugar onde você já esteve</span>, mas não onde o falante está agora.</p>
+                         <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Uso & Associação</h3>
+                                <p><span class="text-2xl mr-2">↪</span> Pense em uma seta voltando <span class="font-semibold">para aquele lugar</span>.</p>
+                                <p class="mt-4 bg-blue-50 p-3 rounded-lg"><span class="font-semibold">Exemplo:</span> J'ai oublié mon livre, je <span class="font-bold text-[#0077b6]">retourne</span> à la bibliothèque.</p>
+                            </div>
+                             <div>
+                                <h3 class="font-bold text-lg mb-2">Distinção (Português)</h3>
+                                <p>Também traduzido como "voltar", que é menos específico. A chave é o movimento de <span class="font-semibold">ida de volta para um local anterior</span>.</p>
+                             </div>
+                        </div>
+                        <h3 class="font-bold text-lg mt-6 mb-2">Conjugação (Présent)</h3>
+                        <ul class="list-disc list-inside bg-gray-50 p-4 rounded-lg">
+                           <li>Je <span class="font-semibold">retourne</span></li>
+                           <li>Tu <span class="font-semibold">retournes</span></li>
+                           <li>Il/Elle/On <span class="font-semibold">retourne</span></li>
+                           <li>Nous <span class="font-semibold">retournons</span></li>
+                           <li>Vous <span class="font-semibold">retournez</span></li>
+                           <li>Ils/Elles <span class="font-semibold">retournent</span></li>
+                        </ul>
+                    </div>
+
+                     <!-- Rentrer -->
+                    <div id="rentrer" class="tab-content animate-fade-in">
+                        <h2 class="text-3xl font-bold text-[#0077b6]">Rentrer (Voltar para casa)</h2>
+                        <p class="mt-2 mb-4 text-gray-600">Verbo específico que significa <span class="font-semibold">voltar para casa</span>.</p>
+                         <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Uso & Associação</h3>
+                                <p><span class="text-2xl mr-2">🏠</span> Pense no ícone de uma casa. Este verbo é usado <span class="font-semibold">apenas para voltar para casa</span>.</p>
+                                <p class="mt-4 bg-blue-50 p-3 rounded-lg"><span class="font-semibold">Exemplo:</span> Je <span class="font-bold text-[#0077b6]">rentre</span> du travail. (Eu estou voltando para casa do trabalho.)</p>
+                            </div>
+                             <div>
+                                <h3 class="font-bold text-lg mb-2">Distinção (Português)</h3>
+                                <p>Não há um verbo único em português com este significado. Diríamos a frase <span class="font-semibold">"voltar para casa"</span>.</p>
+                             </div>
+                        </div>
+                        <h3 class="font-bold text-lg mt-6 mb-2">Conjugação (Présent)</h3>
+                        <ul class="list-disc list-inside bg-gray-50 p-4 rounded-lg">
+                           <li>Je <span class="font-semibold">rentre</span></li>
+                           <li>Tu <span class="font-semibold">rentres</span></li>
+                           <li>Il/Elle/On <span class="font-semibold">rentre</span></li>
+                           <li>Nous <span class="font-semibold">rentrons</span></li>
+                           <li>Vous <span class="font-semibold">rentrez</span></li>
+                           <li>Ils/Elles <span class="font-semibold">rentrent</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="my-10 border-gray-200">
+            
+            <section id="diagram">
+                 <h2 class="text-3xl font-bold text-center text-[#003049] mb-8">Resumo Visual da Direcionalidade</h2>
+                 <p class="text-center text-gray-600 mb-8">Clique em um verbo para ver seus detalhes e a direção do movimento.</p>
+                 <div class="relative w-full max-w-md mx-auto aspect-square border-2 border-dashed border-gray-300 rounded-full flex items-center justify-center">
+                     <div class="absolute z-10 bg-[#0077b6] text-white font-bold rounded-full w-28 h-28 flex items-center justify-center shadow-lg">Você</div>
+                     <div class="absolute top-0 transform -translate-y-1/2 diagram-item cursor-pointer text-center" data-tab-link="partir">
+                         <div class="bg-white p-3 rounded-lg shadow-md">
+                             <span class="text-xl">↗</span> <span class="font-semibold">Partir</span>
+                         </div>
+                     </div>
+                     <div class="absolute right-0 transform translate-x-1/2 diagram-item cursor-pointer text-center" data-tab-link="aller">
+                         <div class="bg-white p-3 rounded-lg shadow-md">
+                             <span class="font-semibold">Aller</span> <span class="text-xl">→</span>
+                         </div>
+                     </div>
+                     <div class="absolute left-0 transform -translate-x-1/2 diagram-item cursor-pointer text-center" data-tab-link="venir">
+                         <div class="bg-white p-3 rounded-lg shadow-md">
+                             <span class="text-xl">←</span> <span class="font-semibold">Venir</span>
+                         </div>
+                     </div>
+                     <div class="absolute bottom-0 transform translate-y-1/2 diagram-item cursor-pointer text-center" data-tab-link="rentrer">
+                         <div class="bg-white p-3 rounded-lg shadow-md">
+                             <span class="text-xl">🏠</span> <span class="font-semibold">Rentrer</span>
+                         </div>
+                     </div>
+                     <div class="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2 diagram-item cursor-pointer text-center" data-tab-link="revenir">
+                         <div class="bg-white p-3 rounded-lg shadow-md">
+                             <span class="text-xl">↩</span> <span class="font-semibold">Revenir</span>
+                         </div>
+                     </div>
+                     <div class="absolute bottom-1/4 right-1/4 transform translate-x-1/2 translate-y-1/2 diagram-item cursor-pointer text-center" data-tab-link="retourner">
+                         <div class="bg-white p-3 rounded-lg shadow-md">
+                             <span class="text-xl">↪</span> <span class="font-semibold">Retourner</span>
+                         </div>
+                     </div>
+                 </div>
+            </section>
+
+            <hr class="my-10 border-gray-200 mt-48">
+
+            <section id="quiz">
+                <h2 class="text-3xl font-bold text-center text-[#003049] mb-8">Pratique o que você aprendeu!</h2>
+                <div class="bg-gray-50 max-w-lg mx-auto p-6 rounded-xl border">
+                    <div id="quiz-container">
+                        <p id="question-text" class="text-lg font-semibold text-center mb-5"></p>
+                        <div id="options-container" class="space-y-3"></div>
+                        <button id="check-btn" class="w-full bg-[#0077b6] text-white font-bold py-3 px-6 rounded-lg mt-6 hover:bg-[#005f8e] transition-colors">Verificar</button>
+                        <div id="feedback-text" class="mt-4 text-center font-bold text-lg h-6"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const diagramItems = document.querySelectorAll('.diagram-item');
+
+            function switchTab(tabId) {
+                tabs.forEach(tab => {
+                    if (tab.dataset.tab === tabId) {
+                        tab.classList.add('active');
+                    } else {
+                        tab.classList.remove('active');
+                    }
+                });
+
+                tabContents.forEach(content => {
+                    if (content.id === tabId) {
+                        content.classList.add('active');
+                    } else {
+                        content.classList.remove('active');
+                    }
+                });
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    switchTab(tab.dataset.tab);
+                });
+            });
+
+            diagramItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    switchTab(item.dataset.tabLink);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            const quizData = [
+                {
+                    question: "J'ai oublié mes clés. Je dois ______ au bureau.",
+                    options: ["revenir", "rentrer", "retourner", "partir"],
+                    answer: "retourner",
+                    explanation: "'Retourner' é usado para 'ir de volta' a um lugar onde você não está agora."
+                },
+                {
+                    question: "Il est tard, je ______ à la maison.",
+                    options: ["rentre", "reviens", "vais", "pars"],
+                    answer: "rentre",
+                    explanation: "'Rentrer' é o verbo específico para 'voltar para casa'."
+                },
+                {
+                    question: "Est-ce que tu ______ avec nous au restaurant ce soir?",
+                    options: ["pars", "viens", "retournes", "vas"],
+                    answer: "viens",
+                    explanation: "'Venir' é usado para um movimento 'em direção' ao falante ou grupo."
+                },
+                {
+                    question: "Elle est en France. Elle va ______ au Brésil la semaine prochaine.",
+                    options: ["partir", "retourner", "rentrer", "revenir"],
+                    answer: "revenir",
+                    explanation: "'Revenir' significa voltar para o local de origem ou onde o falante está (neste caso, o Brasil)."
+                },
+                {
+                    question: "Demain matin, je ______ pour Paris à 8h.",
+                    options: ["vais", "pars", "viens", "rentre"],
+                    answer: "pars",
+                    explanation: "'Partir' foca no ato de sair ou partir de um local."
+                },
+                 {
+                    question: "Chaque été, nous ______ en vacances en Italie.",
+                    options: ["allons", "partons", "venons", "rentrons"],
+                    answer: "allons",
+                    explanation: "'Aller' é usado para indicar o movimento em direção a um destino."
+                }
+            ];
+
+            let currentQuestionIndex = 0;
+            const questionText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const checkBtn = document.getElementById('check-btn');
+            const feedbackText = document.getElementById('feedback-text');
+
+            function loadQuizQuestion() {
+                const currentQuestion = quizData[currentQuestionIndex];
+                questionText.textContent = `"${currentQuestion.question}"`;
+                optionsContainer.innerHTML = '';
+                feedbackText.textContent = '';
+                checkBtn.textContent = 'Verificar';
+                checkBtn.disabled = false;
+
+                currentQuestion.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.textContent = option;
+                    button.classList.add('quiz-option', 'w-full', 'p-3', 'font-semibold', 'text-left', 'border-2', 'rounded-lg');
+                    button.dataset.option = option;
+                    optionsContainer.appendChild(button);
+
+                    button.addEventListener('click', () => {
+                        document.querySelectorAll('.quiz-option').forEach(btn => btn.classList.remove('selected'));
+                        button.classList.add('selected');
+                    });
+                });
+            }
+
+            checkBtn.addEventListener('click', () => {
+                const selectedOption = document.querySelector('.quiz-option.selected');
+                if (!selectedOption) return;
+
+                const userAnswer = selectedOption.dataset.option;
+                const correctAnswer = quizData[currentQuestionIndex].answer;
+
+                if (userAnswer === correctAnswer) {
+                    feedbackText.textContent = 'Correto! 🎉';
+                    feedbackText.className = 'mt-4 text-center font-bold text-lg h-6 correct-feedback';
+                    checkBtn.textContent = 'Próxima Pergunta';
+                    currentQuestionIndex++;
+                } else {
+                    feedbackText.textContent = `Incorreto. ${quizData[currentQuestionIndex].explanation}`;
+                    feedbackText.className = 'mt-4 text-center font-bold text-sm h-6 incorrect-feedback';
+                     checkBtn.textContent = 'Tentar Novamente';
+                     currentQuestionIndex = (currentQuestionIndex > 0) ? currentQuestionIndex-1: 0;
+                }
+
+                 if (currentQuestionIndex >= quizData.length) {
+                        questionText.textContent = "Parabéns, você completou o quiz!";
+                        optionsContainer.innerHTML = '';
+                        checkBtn.style.display = 'none';
+                        feedbackText.textContent = 'Ótimo trabalho!';
+                        feedbackText.className = 'mt-4 text-center font-bold text-lg h-6 correct-feedback';
+
+                 } else {
+                    checkBtn.onclick = loadQuizQuestion;
+                 }
+            });
+
+            loadQuizQuestion();
+        });
+    </script>
+</body>
+</html>
